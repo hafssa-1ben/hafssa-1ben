@@ -1,0 +1,68 @@
+#include <stdio.h>
+#define MAX 100
+struct Etudiant {
+    int id;
+    char nom[30];
+    float note;
+};
+int main() {
+    struct Etudiant e[MAX];
+    int choix, n = 0, i, id, trouve;
+    do {
+        printf("\n===== GESTION DES ETUDIANTS =====\n");
+        printf("1. Ajouter un etudiant\n");
+        printf("2. Afficher les etudiants\n");
+        printf("3. Rechercher un etudiant\n");
+        printf("4. Afficher les admis\n");
+        printf("5. Quitter\n");
+        printf("Votre choix : ");
+        scanf("%d", &choix);
+        switch (choix) {
+        case 1:
+            if (n < MAX) {
+                printf("ID : ");
+                scanf("%d", &e[n].id);
+                printf("Nom : ");
+                scanf("%29s", e[n].nom);
+                printf("Note : ");
+                scanf("%f", &e[n].note);
+                n++;
+                printf("Etudiant ajoute avec succes!\n");
+            }
+            break;
+        case 2:
+            for (i = 0; i < n; i++) {
+                printf("\nID : %d", e[i].id);
+                printf("\nNom : %s", e[i].nom);
+                printf("\nNote : %.2f\n", e[i].note);
+            }
+            break;
+        case 3:
+            printf("Donner ID : ");
+            scanf("%d", &id);
+            trouve = 0;
+            for (i = 0; i < n; i++) {
+                if (e[i].id == id) {
+                    printf("Etudiant trouve : %s\n", e[i].nom);
+                    trouve = 1;
+                }
+            }
+            if (!trouve)
+                printf("Etudiant introuvable!\n");
+            break;
+        case 4:
+            for (i = 0; i < n; i++) {
+                if (e[i].note >= 10) {
+                    printf("%s : Admis\n", e[i].nom);
+                }
+            }
+            break;
+        case 5:
+            printf("Fin du programme.\n");
+            break;
+        default:
+            printf("Choix invalide!\n");
+        }
+    } while (choix != 5);
+    return 0;
+}
