@@ -1,0 +1,32 @@
+print("===== GESTION DES NOTES =====")
+
+nom = input("Nom de l'etudiant : ")
+
+note1 = float(input("Note 1 : "))
+note2 = float(input("Note 2 : "))
+note3 = float(input("Note 3 : "))
+
+if all(0 <= note <= 20 for note in [note1, note2, note3]):
+
+    moyenne = (note1 + note2 + note3) / 3
+
+    print("\nEtudiant :", nom)
+    print("Moyenne :", round(moyenne, 2))
+
+    if moyenne >= 16:
+        print("Mention : Tres bien")
+
+    elif moyenne >= 14:
+        print("Mention : Bien")
+
+    elif moyenne >= 12:
+        print("Mention : Assez bien")
+
+    elif moyenne >= 10:
+        print("Mention : Passable")
+
+    else:
+        print("Resultat : Non admis")
+
+else:
+    print("Erreur : les notes doivent etre entre 0 et 20.")
