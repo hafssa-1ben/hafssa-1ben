@@ -1,0 +1,27 @@
+import random
+
+choix = ["pierre", "papier", "ciseaux"]
+
+print("===== PIERRE - PAPIER - CISEAUX =====")
+
+joueur = input("Votre choix : ").lower()
+
+ordinateur = random.choice(choix)
+
+print("Votre choix :", joueur)
+print("Choix de l'ordinateur :", ordinateur)
+
+if joueur not in choix:
+    print("Choix invalide !")
+
+elif joueur == ordinateur:
+    print("Match nul !")
+
+elif (joueur == "pierre" and ordinateur == "ciseaux") or \
+     (joueur == "papier" and ordinateur == "pierre") or \
+     (joueur == "ciseaux" and ordinateur == "papier"):
+
+    print("Bravo ! Vous avez gagne.")
+
+else:
+    print("L'ordinateur a gagne !")
